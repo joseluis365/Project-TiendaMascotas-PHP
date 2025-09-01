@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html , .fondo {
+    height: 100%;
+    margin: 0;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: sans-serif;
+    background-color: #f8f5f2 !important;
+    
+}
+.fondo {
+    font-family: sans-serif;
+    background: url(../image/fondooo.jpg) no-repeat center top;
+    background-size:cover;
+    color: #41230e;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.fondo::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); 
+    z-index: -1; 
+}
+main {
+    flex: 1;
+    display: flex;
+
+    align-items: center;
+}
+.con .titulo-bienvenida  {
+    color: #f8f5f2;
+}
+.texto {
+    width: 600px;
+    color: #f8f5f2 !important;
+}
+.footer {
+    background-color: #e9c492;
+    padding: 10px;
+    position: relative; /* evita que quede flotando por el ::before */
+    z-index: 1;
+}
+.footer a {
+    font-size: 1.5rem;
+    color: #133;
+    transition: transform 0.3s ease;
+}
+.footer a:hover {
+    transform: scale(1.2);
+}
+.barra-navegacion {
+    background-color: #faedd9 !important;
+    font-size: x-large;
+}
+.navbar-collapse {
+    align-items: center;
+    justify-content: space-between;
+}
+.icono-login {
+    font-size: xx-large;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.icono-login:hover {
+    transform: translateY(-2px);
+}
+.titulo-bienvenida {
+    color: #41230e ;
+}
+.titulo-bienvenida h1 {
+    font-size: 4rem;
+    margin-bottom: 0;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 2px;
+}
+.titulo-bienvenida h2 {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.titulo-bienvenida h3 {
+    font-size: 3rem;
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 1px;
+}
+.producto-container {
+    background-color: #e9c492 ;
+    width: 440px;
+    height: 660px;
+    align-items: center;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.producto {
+    width: 400px;
+    background-color: #fff;
+    border-radius: 7px;
+}
+.img-producto {
+    max-width: 100%;
+    height: 380px;
+    padding: 10px 0 10px 0;
+    object-fit: contain;
+
+}
+.info {
+    margin-left: 3px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-grow: 1;
+}
+.nombre-producto, .precio {
+    font-size: 1.5rem;
+}
+.descripcion {
+    font-size: 1.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 60px;
+}
+.seccion {
+    flex-wrap: wrap;
+    display: flex;
+    gap: 20px;
+}
+
+.header {
+    background-color: #e9c492;
+}
+.logo {
+    width: 150px;
+    height: 150px;
+}
+.titulo-admin {
+    color: #41230e ;
+    margin: 3%;
+    font-family: "Luckiest Guy", cursive;
+}
+.subtitulo {
+    font-family: "Luckiest Guy", cursive;
+    color: #41230e;
+
+}
+.cerrar-sesion {
+    margin: 3%;
+    
+    
+}
+.cerrar-sesion .boton-cerrar{
+    border: none;
+    background-color: #B94E48;
+    color:aliceblue;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+}
+
+.boton-cerrar:hover {
+    transform: scale(1.1);
+    background-color: #9c433e !important;
+    color:aliceblue !important;
+}
+.btn-validar {
+    background-color:  #B94E48 ;
+    color: aliceblue;
+    transition: transform 0.3s ease, color 0.3s ease;
+
+}
+
+.btn-validar:hover {
+    background-color: #9c433e;
+    color: aliceblue;
+    transform: scale(1.1);
+}
+
+a img {
+    width: 250px;
+    height: 250px;
+}
+
+.imagen {
+    width: 350px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    margin-bottom: 50px;
+}
+
+.imagen:hover {
+    transform: scale(1.1);
+}
+
+.texto2 {
+    text-decoration: none;
+    color: black;
+    font-size: large;
+}
+.input {
+    width: 20%;
+    margin: 20px 0 20px 0;
+}
+.form-usuario {
+    width: 600px;
+
+}
+thead tr th {
+    background-color: #B94E48 !important;
+    color: #fff !important;
+}
+@media screen and (max-width: 575px) {
+    .navbar-brand {
+        display: none;
+    }
+}

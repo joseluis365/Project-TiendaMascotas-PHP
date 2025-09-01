@@ -1,0 +1,86 @@
+<?php
+    session_start();
+    require_once("../../database/connection.php");
+    $db = new database;
+    $con = $db->conectar();
+    $doc = $_SESSION['doc'];
+
+    if (isset($_POST["registrar"]))
+    {
+        $nombre= $_POST['nombre'];
+        $especie= $_POST['especie'];
+        $raza= $_POST['raza'];
+        $edad= $_POST['edad'];
+
+        $sql = $con -> prepare ( "SELECT * FROM mascotas WHERE nombre ='$nombre' AND especie ='$especie' AND doc = '$doc'");
+        $sql -> execute();
+        $fila = $sql -> fetchALL( PDO::FETCH_ASSOC);
+        if ($fila) {
+            echo '<script>alert ("Mascota ya existe por favor ingresar datos diferentes");</script>';
+            echo '<script>window.location="registro_mascota.php"</script>';
+        }
+        elseif ($nombre=="" || $especie=="" || $raza=="" || $edad=="")
+        {
+            echo '<script>alert ("Existen datos vacios");</script>';
+            echo '<script>window.location="registro_mascota.php"</script>';
+        }
+        else 
+        {
+
+            $insertsql = $con->prepare(query: "INSERT INTO mascotas (doc, nombre, especie, raza, edad) 
+            VALUES ('$doc', '$nombre', '$especie', '$raza', '$edad')");
+            $insertsql->execute();
+            echo "<script>alert('Mascota registrada exitosamente');</script>";
+            echo '<script>window.location="mascotas.php"</script>';
+        }
+    }
+
+
+
+?>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../controller/image/patitas_felices_icono.png">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../controller/css/styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <title>Registro Mascota</title>
+</head>
+
+<body>
+    <div class="container-volver">
+        
+    </div>
+    <div class="container3 d-flex justify-content-center align-items-center">
+        <div class="form-container3">
+            
+            <img src="../../controller/image/nueva_mascota.png" class="avatar" alt="Avatar Image">
+            <h1>¡Nueva Mascota!</h1>
+            <br>
+            <form method="POST" name="form-mascota" id="form-mascota" autocomplete="off">
+                <label class="form-label" for="nombre"> Nombre</label>
+                <input class="form-control input" type="text" name="nombre" id="nombre" placeholder="Nombre de tu Mascota" required>
+                <label class="form-label" for="especie"> Especie</label>
+                <input class="form-control input" type="text" name="especie" id="especie" placeholder="Perro/Gato" required>
+                <label class="form-label" for="raza"> Raza</label>
+                <input class="form-control input" type="text" name="raza" id="raza" placeholder="Doberman/Pitbull" required>
+                <label class="form-label" for="edad"> Edad</label>
+                <input class="form-control input" type="number" name="edad" id="edad" placeholder="Edad en años" required>
+                <a class="btn btn-light" href="mascotas.php">Volver a Mascotas</a>
+                <input class="btn btn-validar my-3" type="submit" name="registrar" id="registrar" value="Registrar">
+                <br>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
