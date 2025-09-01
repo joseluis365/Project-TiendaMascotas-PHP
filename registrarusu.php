@@ -96,7 +96,7 @@
                         }
                     ?>
             </select>
-                <input class="btn btn-validar my-3" type="submit" name="validar" id="validar" value="Ingresar">
+                <input class="btn btn-validar my-3" type="submit" name="validar" id="validar" value="Registrar">
                 <br>
             </form>
         </div>

@@ -1,3 +1,33 @@
+<?php
+    session_start();
+    require_once("database/connection.php");
+    $db = new database;
+    $con = $db->conectar();
+
+
+if(isset($_POST['validar'])){
+    $codigo = $_POST['codigo'];
+
+
+
+    if(empty($codigo)){
+        echo "<script>alert('Existen Campos Vacios')</script>";
+        exit();
+    }
+
+
+    if($codigo == $_SESSION['code']){
+        header('location: model/cambiocontra.php');
+    } else {
+        echo "<script>alert('Codigo incorrecto')</script>";
+    }
+}
+
+
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,19 +44,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-    <title>Validar Email</title>
+    <title>Verificación de Email</title>
 </head>
 <body>
     <div class="">
     <div class="container d-flex justify-content-center align-items-center">
         <div class="form-container">
             <img src="controller/image/usuario.png" class="avatar" alt="Avatar Image">
-            <h1>Recuperar Contraseña</h1>
-            <form method="POST" name="form-email" id="form-email" action="model/recup_contra.php" autocomplete="off">
-                <label class="form-label" for="doc"><i class="bi bi-person-vcard"></i> No. Documento</label>
-                <input class="form-control input" type="number" name="doc" id="doc" placeholder="Numero de Identificación" required>
-                <label class="form-label" for="email"><i class="bi bi-envelope-at"></i> Correo Electronico</label>
-                <input class="form-control input" type="email" name="email" id="email" placeholder="Ingrese su Correo Electronico" required>
+            <h1>Codigo de Verificación</h1>
+            <form method="POST" name="form-email" id="form-email" autocomplete="off">
+                <label class="form-label" for="email"><i class="bi bi-envelope-at"></i> Codigo</label>
+                <input class="form-control input" type="number" name="codigo" id="codigo" placeholder="Ingrese el codigo de Verificación" required>
                 <input class="btn btn-validar my-3" type="submit" name="validar" id="validar" value="Validar">
                 <br>
             </form>

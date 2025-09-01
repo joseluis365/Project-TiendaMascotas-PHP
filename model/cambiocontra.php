@@ -4,27 +4,32 @@ require_once("../database/connection.php");
 
 $db = new database;
 $con = $db-> conectar();
-$doc = $_SESSION['doc'];
 
 if (isset($_POST["cambiopass"])) {
 
 
     $contra = $_POST["contra"];
     $contra2 = $_POST["confirmcontra"];
-    $pass_encrip=password_hash($contra, PASSWORD_DEFAULT, array("pass"=>12));
     
 
-    if ($contra == $contra2) {
-        $sql = $con -> prepare ("UPDATE usuario SET contrasena = '$pass_encrip' WHERE doc = '$doc'");
-        $sql -> execute();
-        $fila = $sql -> fetch();
-        echo '<script>alert ("CAMBIO DE CONTRASEÑA EXITOSO");</script>';
-        echo '<script>window.location="../index.html"</script>';
+    if (empty($contra) || empty($contra2)) {
+        echo '<script>alert ("Existen campos vacios por favor completarlos");</script>';
+    } else {
+        $pass_encrip=password_hash($contra, PASSWORD_DEFAULT, array("pass"=>12));
+
+        if(password_verify($contra2, $pass_encrip)) {
+            $sql = $con -> prepare ("UPDATE usuario SET contrasena = :password WHERE doc = :doc");
+            $sql -> bindParam(':password', $pass_encrip, PDO::FETCH_ASSOC);
+            $sql -> bindParam(':doc', $_SESSION['user']);
+            $sql -> execute();
+            echo '<script>alert ("Cambio de contraseña exitoso :D");</script>';
+            header("location: destruir_contra.php");
+        } else {
+            echo '<script>alert ("Los campos no coinciden");</script>';
+        }
     }
-    else {
-        echo '<script>alert ("DATOS INCORRECTOS POR FAVOR INTENTELO DE NUEVO");</script>';
-        echo '<script>window.location="cambiocontra.php"</script>';
-    }
+    
+
 }
 
 
