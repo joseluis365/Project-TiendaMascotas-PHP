@@ -218,6 +218,15 @@ a img {
     width: 20%;
     margin: 20px 0 20px 0;
 }
+
+.search{
+    margin-left: 13px;
+}
+.input-search{
+    border-radius: 5px;
+    border: solid 1px ;
+    padding: 3px;
+}
 .form-usuario {
     width: 600px;
 

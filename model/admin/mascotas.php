@@ -7,12 +7,14 @@
         mascotas.nombre AS nombre_mascota, 
         usuario.nombre AS nombre_dueno,
         usuario.apellido,
-        mascotas.especie, 
-        mascotas.raza, 
+        especie.especie, 
+        raza.nombre_raza, 
         mascotas.edad,
         mascotas.id_mascota
         FROM mascotas 
-        INNER JOIN usuario ON mascotas.doc = usuario.doc
+        INNER JOIN usuario ON mascotas.doc = usuario.doc 
+        INNER JOIN especie ON mascotas.id_especie = especie.id_especie 
+        INNER JOIN raza ON mascotas.id_raza = raza.id_raza
 ") ;
   $sql -> execute();
   $resultado = $sql -> fetchAll(PDO::FETCH_ASSOC);
@@ -89,7 +91,7 @@ if(isset($_POST['eliminar']))
                         <td align="center"><?php echo $fila['nombre_dueno'] .' ' . $fila['apellido']; ?></td>
                         <td align="center"><?php echo $fila['nombre_mascota']; ?></td>
                         <td align="center"><?php echo $fila['especie']; ?></td>
-                        <td align="center"><?php echo $fila['raza']; ?></td>
+                        <td align="center"><?php echo $fila['nombre_raza']; ?></td>
                         <td align="center"><?php echo $fila['edad']; ?></td>
                         <td><a href="" onclick="window.open('update_mascota.php?id=<?php echo $fila['id_mascota'];?>','','width= 700,height=500, toolbar=NO'); 
                         void(null);"><button class="btn btn-warning mx-3">Editar/Eliminar</button></a></td>
