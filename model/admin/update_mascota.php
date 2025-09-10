@@ -126,8 +126,8 @@ elseif(isset($_POST['eliminar']))
             data: "id_especie=" + $('#especie').val(),
             success: function(r){
                 $('#raza').html(r);
-                if(typeof window.razaActual !== 'undefined' && window.razaActual !== ''){
-                    $('#raza').val(window.razaActual);
+                if(razaActual){
+                    $('#raza').val(razaActual);
                 }
             }
         });

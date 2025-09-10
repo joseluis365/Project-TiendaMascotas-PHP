@@ -12,7 +12,7 @@
         $raza= $_POST['raza'];
         $edad= $_POST['edad'];
 
-        $sql = $con -> prepare ( "SELECT * FROM mascotas WHERE nombre ='$nombre' AND especie ='$especie' AND doc = '$doc'");
+        $sql = $con -> prepare ( "SELECT * FROM mascotas WHERE nombre ='$nombre' AND id_especie ='$especie' AND doc = '$doc'");
         $sql -> execute();
         $fila = $sql -> fetchALL( PDO::FETCH_ASSOC);
         if ($fila) {
@@ -27,7 +27,7 @@
         else 
         {
 
-            $insertsql = $con->prepare(query: "INSERT INTO mascotas (doc, nombre, especie, raza, edad) 
+            $insertsql = $con->prepare(query: "INSERT INTO mascotas (doc, nombre, id_especie, id_raza, edad) 
             VALUES ('$doc', '$nombre', '$especie', '$raza', '$edad')");
             $insertsql->execute();
             echo "<script>alert('Mascota registrada exitosamente');</script>";
@@ -70,9 +70,21 @@
                 <label class="form-label" for="nombre"> Nombre</label>
                 <input class="form-control input" type="text" name="nombre" id="nombre" placeholder="Nombre de tu Mascota" required>
                 <label class="form-label" for="especie"> Especie</label>
-                <input class="form-control input" type="text" name="especie" id="especie" placeholder="Perro/Gato" required>
+                <select class="idusu form-select" name="especie" id="especie" required>
+                <option value="">Seleccione La Especie de la Mascota</option>
+                    <?php
+                        $control = $con -> prepare (query: "SELECT * FROM especie");
+                        $control -> execute();
+
+                        while ($r = $control->fetch(mode: PDO::FETCH_ASSOC))
+                        {
+                            echo "<option value=" . $r['id_especie'] . ">" . $r['especie'] . "</option>";
+                        }
+                    ?>
+            </select>
                 <label class="form-label" for="raza"> Raza</label>
-                <input class="form-control input" type="text" name="raza" id="raza" placeholder="Doberman/Pitbull" required>
+                <select class="idusu form-select" name="raza" id="raza">
+                </select>
                 <label class="form-label" for="edad"> Edad</label>
                 <input class="form-control input" type="number" name="edad" id="edad" placeholder="Edad en años" required>
                 <a class="btn btn-light" href="mascotas.php">Volver a Mascotas</a>
@@ -81,6 +93,27 @@
             </form>
         </div>
     </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function(){
+        recargarLista();
+
+        $('#especie').change(function(){
+            recargarLista();
+        });
+    });
+
+    function recargarLista(){
+        $.ajax({
+            type: "POST",
+            url: "../admin/razas.php",
+            data: "id_especie=" + $('#especie').val(),
+            success: function(r){
+                $('#raza').html(r)
+            }
+        });
+    }
+</script>
 </body>
 
 </html>

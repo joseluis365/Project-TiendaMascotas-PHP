@@ -75,13 +75,13 @@ if (isset($_POST["registrar"])) {
                 <select class="form-select" name="mascota" id="mascota" required>
                 <option value="">Seleccione una Mascota</option>
                     <?php
-                    $control = $con -> prepare (query: " SELECT mascotas.id_mascota, mascotas.nombre AS mascota, mascotas.especie, usuario.nombre AS dueño
-                        FROM mascotas 
-                        INNER JOIN usuario ON mascotas.doc = usuario.doc WHERE mascotas.doc = '$doc'");
+                    $control = $con -> prepare (query: "SELECT m.id_mascota, m.nombre, e.especie, r.nombre_raza FROM mascotas AS m 
+                                INNER JOIN especie AS e ON e.id_especie = m.id_especie
+                                INNER JOIN raza AS r ON r.id_raza = m.id_raza WHERE doc = $doc");
                     $control -> execute();
 
                         while ($m = $control->fetch(PDO::FETCH_ASSOC)) {
-                            echo "<option value='" . $m['id_mascota'] . "'>" . $m['mascota'] . " (" . $m['especie'] . ")" . "</option>";
+                            echo "<option value=' ".$m['id_mascota']." '>".$m['nombre']. " (" . $m['especie'] . " - " . $m['nombre_raza'] .")" ."</option>";
                         }
                     ?>
                 </select>

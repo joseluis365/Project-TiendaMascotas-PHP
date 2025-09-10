@@ -74,7 +74,7 @@ elseif(isset($_POST['eliminar']))
                 <td><input class="form-control " type="text" name="img" id="img" placeholder="imagen.png" value="<?php echo $resultado['img'];  ?>" required></td>
             </tr>
             <tr>
-                <td>Nombre Rol</td>
+                <td>Stock</td>
                 <td><input class="form-control " type="number" name="stock" id="stock" placeholder="cantidad de existencias del producto" value="<?php echo $resultado['stock'];  ?>" required></td>
             </tr>
             <tr>

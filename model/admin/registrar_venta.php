@@ -6,6 +6,13 @@ $con = $db->conectar();
 ?>
 
 <?php
+if (isset($_POST['cerrar_sesion'])) {
+    session_destroy();
+    header("location:../../index.html");
+} 
+?>
+
+<?php
 if (isset($_POST["registrar"])) {
 
     $idproducto = $_POST['producto'];
@@ -19,6 +26,7 @@ if (isset($_POST["registrar"])) {
     if (!$producto) {
         echo '<script>alert("Producto no encontrado");</script>';
         echo '<script>window.location="registrar_venta.php"</script>';
+        exit;
     }
 
     $precio_unitario = $producto['precio'];
@@ -27,6 +35,7 @@ if (isset($_POST["registrar"])) {
     if ($cantidad > $stock) {
         echo '<script>alert("No hay suficiente stock disponible");</script>';
         echo '<script>window.location="registrar_venta.php"</script>';
+        exit;
     }
 
     $total = $precio_unitario * $cantidad;
@@ -88,28 +97,51 @@ if (isset($_POST["registrar"])) {
                     ?>
                 </select>
 
-                <label class="form-label" for="mascota"> Mascota</label>
-                <select class="form-select" name="mascota" id="mascota" required>
-                <option value="">Seleccione una Mascota</option>
+                <label class="form-label" for="usuario"> Cliente</label>
+                <select class="form-select" name="usuario" id="usuario" required>
+                <option value="">Seleccione un Cliente</option>
                     <?php
-                    $control = $con -> prepare (query: " SELECT mascotas.id_mascota, mascotas.nombre AS mascota, mascotas.especie, usuario.nombre AS dueño
-                        FROM mascotas 
-                        INNER JOIN usuario ON mascotas.doc = usuario.doc");
+                    $control = $con -> prepare (query: " SELECT usuario.doc, CONCAT(usuario.nombre, ' ', usuario.apellido) AS cliente FROM usuario");
                     $control -> execute();
 
-                        while ($m = $control->fetch(PDO::FETCH_ASSOC)) {
-                            echo "<option value='" . $m['id_mascota'] . "'>" . $m['mascota'] . " (" . $m['especie'] . ") - Dueño: " . $m['dueño'] . "</option>";
+                        while ($c = $control->fetch(PDO::FETCH_ASSOC)) {
+                            echo "<option value='" . $c['doc'] . "'>" . $c['cliente'] . "</option>";
                         }
                     ?>
                 </select>
+                <label class="form-label" for="mascota"> Mascota</label>
+                <select class="form-select" name="mascota" id="mascota" required>
+                <option value="">Seleccione una Mascota</option>
+                </select>
 
                 <label class="form-label" for="cantidad"> Cantidad</label>
-                <input class="form-control " type="number" name="cantidad" id="cantidad" placeholder="Cantidad del producto" min="1" required>
+                <input class="form-control " type="number" name="cantidad" id="cantidad" placeholder="Cantidad del producto" min="1" max="<?php echo $producto['stock']; ?>" required>
 
                 <input class="btn btn-validar my-3" type="submit" name="registrar" id="registrar" value="Registrar">
                 <br>
             </form>
     </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function(){
+        recargarLista();
+
+        $('#usuario').change(function(){
+            recargarLista();
+        });
+    });
+
+    function recargarLista(){
+        $.ajax({
+            type: "POST",
+            url: "buscar_mascota.php",
+            data: "doc=" + $('#usuario').val(),
+            success: function(r){
+                $('#mascota').html(r);
+            }
+        });
+    }
+</script>
 </body>
 
 </html>

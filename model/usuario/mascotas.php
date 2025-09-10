@@ -4,7 +4,9 @@
   $db = new database;
   $con = $db-> conectar();
   $doc = $_SESSION['doc'];
-  $sql = $con ->prepare("SELECT * from mascotas WHERE doc = '$doc'") ;
+  $sql = $con ->prepare("SELECT mascotas.id_mascota, mascotas.nombre, especie.especie, raza.nombre_raza, mascotas.edad from mascotas
+                                INNER JOIN especie ON mascotas.id_especie = especie.id_especie 
+                                INNER JOIN raza ON mascotas.id_raza = raza.id_raza WHERE doc = '$doc'") ;
   $sql -> execute();
   $resultado = $sql -> fetchAll(PDO::FETCH_ASSOC);
 
@@ -107,7 +109,7 @@ if(isset($_POST['eliminar']))
                     <tr >
                         <td align="center"><?php echo $fila['nombre']; ?></td>
                         <td align="center"><?php echo $fila['especie']; ?></td>
-                        <td align="center"><?php echo $fila['raza']; ?></td>
+                        <td align="center"><?php echo $fila['nombre_raza']; ?></td>
                         <td align="center"><?php echo $fila['edad']; ?></td>
                         <td><form action="" method="POST">
                           <input type="hidden" name="id" id="id" value="<?php echo $fila['id_mascota']   ?>">
